@@ -1,6 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
-  plugins: [react()],
+export default defineConfig(({ command }) => {
+  const config = {
+    plugins: [react()],
+  }
+  if (command === 'build') {
+    config.base = '/acounting/'  // غيّر 'my-accounting-app' إلى اسم مستودعك
+  }
+  return config
 })
